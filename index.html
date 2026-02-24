@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clase interactiva de JavaScript desde cero - UPB">
+    <title>⚡ Clase de JavaScript - UPB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="js-logo-float left">JS</div>
+        <div class="js-logo-float right">JS</div>
+        <div class="hero-content">
+            <span class="hero-badge">📚 UPB - Febrero 2026</span>
+            <h1 class="hero-title">Aprende <span class="gradient-text">JavaScript</span></h1>
+            <p class="hero-subtitle">Desde cero y paso a paso. La guía más completa para dar tus primeros pasos en programación web.</p>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-number">11</span><span class="stat-label">Secciones</span></div>
+                <div class="stat"><span class="stat-number">15+</span><span class="stat-label">Ejercicios</span></div>
+                <div class="stat"><span class="stat-number">1</span><span class="stat-label">App Real</span></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="main-nav" id="main-nav">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">⚡ JS Class</a>
+            <ul class="nav-links">
+                <li><a href="#seccion-1">¿Qué es JS?</a></li>
+                <li><a href="#seccion-2">Variables</a></li>
+                <li><a href="#seccion-3">Tipos</a></li>
+                <li><a href="#seccion-4">Operadores</a></li>
+                <li><a href="#seccion-5">Condiciones</a></li>
+                <li><a href="#seccion-6">Ciclos</a></li>
+                <li><a href="#seccion-7">Funciones</a></li>
+                <li><a href="#seccion-8">DOM</a></li>
+                <li><a href="#seccion-9">Arrays+</a></li>
+                <li><a href="#seccion-10">Eventos</a></li>
+                <li><a href="#seccion-final">🏆 App</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ========== SECCIÓN 1: ¿QUÉ ES JAVASCRIPT? ========== -->
+    <section class="lesson-section" id="seccion-1">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2>¿Qué es JavaScript?</h2>
+            <p class="section-desc">JavaScript es el lenguaje que le da VIDA a las páginas web. Sin JS, las páginas son estáticas.</p>
+        </div>
+
+        <div class="concept-card analogy-card">
+            <h3>🏠 Analogía: La casa web</h3>
+            <div class="analogy-grid">
+                <div class="analogy-item">
+                    <div class="analogy-icon">🧱</div>
+                    <strong>HTML</strong>
+                    <p>La estructura (paredes, puertas)</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">🎨</div>
+                    <strong>CSS</strong>
+                    <p>La decoración (pintura, muebles)</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">⚡</div>
+                    <strong>JavaScript</strong>
+                    <p>La electricidad (luces, timbre, TV)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🖥️ ¿Dónde se escribe JavaScript?</h3>
+            <p class="concept-desc">Hay 3 formas de usar JavaScript en una página web:</p>
+
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">1. Dentro del HTML (inline)</span>
+                </div>
+                <pre><code><span class="tag">&lt;button</span> <span class="attr">onclick=</span><span class="value">"alert('¡Hola!')"</span><span class="tag">&gt;</span>Click<span class="tag">&lt;/button&gt;</span></code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">2. Con etiqueta &lt;script&gt;</span>
+                </div>
+                <pre><code><span class="tag">&lt;script&gt;</span>
+  <span class="method">alert</span>(<span class="string">'¡Hola desde script!'</span>);
+<span class="tag">&lt;/script&gt;</span></code></pre>
+            </div>
+
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">3. Archivo externo (RECOMENDADO ✅)</span>
+                </div>
+                <pre><code><span class="tag">&lt;script</span> <span class="attr">src=</span><span class="value">"script.js"</span><span class="tag">&gt;&lt;/script&gt;</span></code></pre>
+            </div>
+
+            <div class="tip-box">
+                <span class="tip-icon">💡</span>
+                <p><strong>Siempre usa archivo externo.</strong> Es más limpio, organizado y reutilizable. Pon el <code>&lt;script&gt;</code> justo antes de <code>&lt;/body&gt;</code>.</p>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔧 La consola del navegador - Tu mejor amiga</h3>
+            <p class="concept-desc">La consola es donde ves mensajes, errores y puedes probar código en tiempo real.</p>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">consola.js</span>
+                </div>
+                <pre><code><span class="comment">// Mostrar mensaje en consola (F12 para abrirla)</span>
+<span class="method">console.log</span>(<span class="string">"¡Hola Mundo!"</span>);        <span class="comment">// Mensaje normal</span>
+<span class="method">console.warn</span>(<span class="string">"¡Cuidado!"</span>);           <span class="comment">// Advertencia (amarillo)</span>
+<span class="method">console.error</span>(<span class="string">"¡Algo salió mal!"</span>);   <span class="comment">// Error (rojo)</span>
+
+<span class="comment">// alert() muestra una ventanita emergente</span>
+<span class="method">alert</span>(<span class="string">"¡Bienvenidos a JavaScript!"</span>);</code></pre>
+            </div>
+            <div class="key-points">
+                <div class="key-point"><span class="key-icon">🔑</span><p><strong>console.log()</strong> = Imprimir mensajes en la consola (F12 → Console)</p></div>
+                <div class="key-point"><span class="key-icon">🔑</span><p><strong>alert()</strong> = Ventana emergente con mensaje</p></div>
+                <div class="key-point"><span class="key-icon">🔑</span><p><strong>F12</strong> = Abrir DevTools del navegador</p></div>
+            </div>
+
+            <button class="btn-run" id="btn-demo-console" onclick="demo1()">▶ Ejecutar Demo</button>
+            <div class="console-demo" id="console-demo-1">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-1">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo" para ver el resultado</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-1">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 1</span>
+                <h3>Tu primer script</h3>
+            </div>
+            <div class="exercise-instructions">
+                <ol>
+                    <li>Crea un archivo <code>mi-script.html</code></li>
+                    <li>Agrega la estructura básica HTML</li>
+                    <li>Antes de <code>&lt;/body&gt;</code> agrega: <code>&lt;script src="mi-script.js"&gt;&lt;/script&gt;</code></li>
+                    <li>Crea <code>mi-script.js</code> y escribe 3 <code>console.log()</code> con mensajes diferentes</li>
+                    <li>Abre el HTML en el navegador y presiona F12 para ver la consola</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 2: VARIABLES ========== -->
+    <section class="lesson-section" id="seccion-2">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2>Variables - Guardar Información</h2>
+            <p class="section-desc">Las variables son como cajas con nombre donde guardas datos. Es lo PRIMERO que debes dominar.</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>📦 ¿Qué es una variable?</h3>
+            <p class="concept-desc">Una variable es un espacio en memoria con un nombre, donde guardas un valor para usarlo después.</p>
+            <div class="analogy-grid">
+                <div class="analogy-item">
+                    <div class="analogy-icon">📦</div>
+                    <strong>let</strong>
+                    <p>Caja que puedes cambiar su contenido</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">🔒</div>
+                    <strong>const</strong>
+                    <p>Caja sellada, NO se puede cambiar</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">⚠️</div>
+                    <strong>var</strong>
+                    <p>La forma antigua, NO la uses</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>✅ let vs const vs var</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">variables.js</span>
+                </div>
+                <pre><code><span class="comment">// ✅ let → cuando el valor PUEDE cambiar</span>
+<span class="keyword">let</span> <span class="variable">edad</span> = <span class="number">20</span>;
+<span class="method">console.log</span>(<span class="variable">edad</span>);       <span class="comment">// 20</span>
+<span class="variable">edad</span> = <span class="number">21</span>;               <span class="comment">// ✅ Se puede cambiar</span>
+<span class="method">console.log</span>(<span class="variable">edad</span>);       <span class="comment">// 21</span>
+
+<span class="comment">// ✅ const → cuando el valor NO debe cambiar</span>
+<span class="keyword">const</span> <span class="variable">PI</span> = <span class="number">3.14159</span>;
+<span class="method">console.log</span>(<span class="variable">PI</span>);         <span class="comment">// 3.14159</span>
+<span class="comment">// PI = 3.15;            // ❌ ERROR: no se puede reasignar</span>
+
+<span class="keyword">const</span> <span class="variable">nombre</span> = <span class="string">"Alejandro"</span>;
+<span class="method">console.log</span>(<span class="variable">nombre</span>);     <span class="comment">// "Alejandro"</span>
+
+<span class="comment">// ❌ var → NO la uses (tiene problemas de scope)</span>
+<span class="keyword">var</span> <span class="variable">antiguo</span> = <span class="string">"no usar"</span>;</code></pre>
+            </div>
+
+            <div class="tip-box warning">
+                <span class="tip-icon">⚠️</span>
+                <p><strong>Regla de oro:</strong> Usa <code>const</code> por defecto. Solo usa <code>let</code> si necesitas cambiar el valor. Nunca uses <code>var</code>.</p>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>📝 Reglas para nombrar variables</h3>
+            <div class="comparison-grid">
+                <div class="comparison-good">
+                    <h4>✅ Correcto</h4>
+                    <div class="code-example compact">
+                        <pre><code><span class="keyword">let</span> <span class="variable">nombre</span> = <span class="string">"Ana"</span>;
+<span class="keyword">let</span> <span class="variable">edadUsuario</span> = <span class="number">25</span>;     <span class="comment">// camelCase ✅</span>
+<span class="keyword">let</span> <span class="variable">esMayor</span> = <span class="keyword">true</span>;
+<span class="keyword">let</span> <span class="variable">_privado</span> = <span class="number">1</span>;
+<span class="keyword">let</span> <span class="variable">$precio</span> = <span class="number">9.99</span>;</code></pre>
+                    </div>
+                </div>
+                <div class="comparison-bad">
+                    <h4>❌ Incorrecto</h4>
+                    <div class="code-example compact">
+                        <pre><code><span class="keyword">let</span> <span class="variable">1nombre</span> = <span class="string">"X"</span>;     <span class="comment">// No empieza con número</span>
+<span class="keyword">let</span> <span class="variable">mi nombre</span> = <span class="string">"X"</span>;   <span class="comment">// No espacios</span>
+<span class="keyword">let</span> <span class="variable">mi-var</span> = <span class="number">1</span>;         <span class="comment">// No guiones</span>
+<span class="keyword">let</span> <span class="variable">class</span> = <span class="string">"X"</span>;       <span class="comment">// Palabra reservada</span>
+<span class="keyword">let</span> <span class="variable">x</span> = <span class="number">1</span>;              <span class="comment">// Nombre no descriptivo</span></code></pre>
+                    </div>
+                </div>
+            </div>
+            <div class="key-points">
+                <div class="key-point"><span class="key-icon">🔑</span><p>Usa <strong>camelCase</strong>: primera palabra minúscula, las demás con mayúscula inicial → <code>miVariableBonita</code></p></div>
+                <div class="key-point"><span class="key-icon">🔑</span><p>El nombre debe <strong>describir</strong> lo que guarda → <code>edadUsuario</code> mejor que <code>x</code></p></div>
+            </div>
+
+            <button class="btn-run" onclick="demo2()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-2">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-2">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 2</span>
+                <h3>Crea tu tarjeta de presentación con variables</h3>
+            </div>
+            <div class="exercise-instructions">
+                <ol>
+                    <li>Crea variables con <code>const</code> para: tu nombre, tu universidad, tu carrera</li>
+                    <li>Crea variables con <code>let</code> para: tu edad, tu semestre</li>
+                    <li>Muestra TODO con <code>console.log()</code></li>
+                    <li>Cambia el semestre a uno más alto y muéstralo de nuevo</li>
+                </ol>
+                <div class="bonus-challenge">
+                    <span>⭐ BONUS:</span> Usa template literals: <code>console.log(`Hola, soy ${nombre}`)</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 3: TIPOS DE DATOS ========== -->
+    <section class="lesson-section" id="seccion-3">
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2>Tipos de Datos</h2>
+            <p class="section-desc">JavaScript tiene diferentes tipos de datos. Cada uno sirve para algo diferente.</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>🎨 Los 7 tipos de datos principales</h3>
+            <div class="type-showcase">
+                <div class="type-card">
+                    <div class="type-emoji">🔤</div>
+                    <div class="type-name">String</div>
+                    <div class="type-example">"Hola mundo"</div>
+                    <div class="type-desc">Texto entre comillas</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-emoji">🔢</div>
+                    <div class="type-name">Number</div>
+                    <div class="type-example">42, 3.14</div>
+                    <div class="type-desc">Números enteros o decimales</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-emoji">✅</div>
+                    <div class="type-name">Boolean</div>
+                    <div class="type-example">true / false</div>
+                    <div class="type-desc">Verdadero o falso</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-emoji">📋</div>
+                    <div class="type-name">Array</div>
+                    <div class="type-example">[1, 2, 3]</div>
+                    <div class="type-desc">Lista ordenada de valores</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-emoji">📁</div>
+                    <div class="type-name">Object</div>
+                    <div class="type-example">{nombre: "Ana"}</div>
+                    <div class="type-desc">Colección de propiedades</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-emoji">❓</div>
+                    <div class="type-name">undefined</div>
+                    <div class="type-example">undefined</div>
+                    <div class="type-desc">Variable sin valor asignado</div>
+                </div>
+                <div class="type-card">
+                    <div class="type-emoji">🚫</div>
+                    <div class="type-name">null</div>
+                    <div class="type-example">null</div>
+                    <div class="type-desc">Valor vacío intencional</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔤 Strings - Texto</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">strings.js</span>
+                </div>
+                <pre><code><span class="comment">// 3 formas de crear strings</span>
+<span class="keyword">const</span> <span class="variable">nombre1</span> = <span class="string">"Comillas dobles"</span>;
+<span class="keyword">const</span> <span class="variable">nombre2</span> = <span class="string">'Comillas simples'</span>;
+<span class="keyword">const</span> <span class="variable">nombre3</span> = <span class="string">`Template literals`</span>;   <span class="comment">// ¡LAS MEJORES! con backtick (`)</span>
+
+<span class="comment">// Template literals → insertar variables dentro del texto</span>
+<span class="keyword">const</span> <span class="variable">nombre</span> = <span class="string">"Alejandro"</span>;
+<span class="keyword">const</span> <span class="variable">edad</span> = <span class="number">25</span>;
+<span class="method">console.log</span>(<span class="string">`Hola, soy ${<span class="variable">nombre</span>} y tengo ${<span class="variable">edad</span>} años`</span>);
+
+<span class="comment">// Propiedades y métodos útiles de strings</span>
+<span class="keyword">const</span> <span class="variable">texto</span> = <span class="string">"JavaScript es genial"</span>;
+<span class="method">console.log</span>(<span class="variable">texto</span>.<span class="property">length</span>);            <span class="comment">// 21 (longitud)</span>
+<span class="method">console.log</span>(<span class="variable">texto</span>.<span class="method">toUpperCase</span>());     <span class="comment">// "JAVASCRIPT ES GENIAL"</span>
+<span class="method">console.log</span>(<span class="variable">texto</span>.<span class="method">toLowerCase</span>());     <span class="comment">// "javascript es genial"</span>
+<span class="method">console.log</span>(<span class="variable">texto</span>.<span class="method">includes</span>(<span class="string">"genial"</span>)); <span class="comment">// true</span></code></pre>
+            </div>
+            <button class="btn-run" onclick="demo3()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-3">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>📋 Arrays - Listas</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">arrays.js</span>
+                </div>
+                <pre><code><span class="comment">// Crear un array (lista)</span>
+<span class="keyword">const</span> <span class="variable">frutas</span> = [<span class="string">"🍎 Manzana"</span>, <span class="string">"🍌 Banana"</span>, <span class="string">"🍊 Naranja"</span>];
+
+<span class="comment">// Acceder por índice (empieza en 0, NO en 1)</span>
+<span class="method">console.log</span>(<span class="variable">frutas</span>[<span class="number">0</span>]);   <span class="comment">// "🍎 Manzana"  (primero)</span>
+<span class="method">console.log</span>(<span class="variable">frutas</span>[<span class="number">1</span>]);   <span class="comment">// "🍌 Banana"   (segundo)</span>
+<span class="method">console.log</span>(<span class="variable">frutas</span>[<span class="number">2</span>]);   <span class="comment">// "🍊 Naranja"  (tercero)</span>
+
+<span class="comment">// Métodos útiles</span>
+<span class="variable">frutas</span>.<span class="method">push</span>(<span class="string">"🍇 Uva"</span>);      <span class="comment">// Agregar al final</span>
+<span class="variable">frutas</span>.<span class="method">pop</span>();                <span class="comment">// Quitar el último</span>
+<span class="method">console.log</span>(<span class="variable">frutas</span>.<span class="property">length</span>);  <span class="comment">// Cantidad de elementos</span></code></pre>
+            </div>
+            <div class="tip-box warning">
+                <span class="tip-icon">⚠️</span>
+                <p><strong>¡OJO!</strong> Los arrays empiezan en <code>0</code>, NO en <code>1</code>. El primer elemento es <code>[0]</code>, el segundo es <code>[1]</code>, etc.</p>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>📁 Objetos - Agrupar datos relacionados</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">objetos.js</span>
+                </div>
+                <pre><code><span class="comment">// Un objeto agrupa datos con nombre (propiedades)</span>
+<span class="keyword">const</span> <span class="variable">estudiante</span> = {
+    <span class="property">nombre</span>: <span class="string">"Ana García"</span>,
+    <span class="property">edad</span>: <span class="number">22</span>,
+    <span class="property">carrera</span>: <span class="string">"Ingeniería de Sistemas"</span>,
+    <span class="property">semestre</span>: <span class="number">5</span>,
+    <span class="property">activo</span>: <span class="keyword">true</span>
+};
+
+<span class="comment">// Acceder a propiedades</span>
+<span class="method">console.log</span>(<span class="variable">estudiante</span>.<span class="property">nombre</span>);    <span class="comment">// "Ana García"</span>
+<span class="method">console.log</span>(<span class="variable">estudiante</span>.<span class="property">carrera</span>);   <span class="comment">// "Ingeniería de Sistemas"</span>
+
+<span class="comment">// Modificar propiedades</span>
+<span class="variable">estudiante</span>.<span class="property">semestre</span> = <span class="number">6</span>;
+<span class="method">console.log</span>(<span class="string">`${<span class="variable">estudiante</span>.<span class="property">nombre</span>} está en semestre ${<span class="variable">estudiante</span>.<span class="property">semestre</span>}`</span>);</code></pre>
+            </div>
+            <button class="btn-run" onclick="demo4()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-4">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-3">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 3</span>
+                <h3>Tipos de datos en acción</h3>
+            </div>
+            <div class="exercise-instructions">
+                <ol>
+                    <li>Crea un objeto <code>miPerfil</code> con: nombre, edad, carrera, hobbies (array), activo (boolean)</li>
+                    <li>Muestra cada propiedad con <code>console.log()</code> usando template literals</li>
+                    <li>Agrega un hobby nuevo al array con <code>.push()</code></li>
+                    <li>Usa <code>typeof</code> para verificar el tipo de cada propiedad</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 4: OPERADORES ========== -->
+    <section class="lesson-section" id="seccion-4">
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Operadores</h2>
+            <p class="section-desc">Los operadores permiten hacer cálculos, comparaciones y tomar decisiones.</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔢 Operadores Aritméticos (Matemáticas)</h3>
+            <div class="reference-table">
+                <table>
+                    <thead><tr><th>Operador</th><th>Nombre</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>+</code></td><td>Suma</td><td><code>5 + 3</code></td><td>8</td></tr>
+                        <tr><td><code>-</code></td><td>Resta</td><td><code>10 - 4</code></td><td>6</td></tr>
+                        <tr><td><code>*</code></td><td>Multiplicación</td><td><code>6 * 3</code></td><td>18</td></tr>
+                        <tr><td><code>/</code></td><td>División</td><td><code>15 / 3</code></td><td>5</td></tr>
+                        <tr><td><code>%</code></td><td>Módulo (residuo)</td><td><code>10 % 3</code></td><td>1</td></tr>
+                        <tr><td><code>**</code></td><td>Potencia</td><td><code>2 ** 3</code></td><td>8</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn-run" onclick="demo5()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-5">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>⚖️ Operadores de Comparación</h3>
+            <div class="reference-table">
+                <table>
+                    <thead><tr><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>===</code></td><td>Igual estricto</td><td><code>5 === 5</code></td><td>true</td></tr>
+                        <tr><td><code>!==</code></td><td>Diferente estricto</td><td><code>5 !== 3</code></td><td>true</td></tr>
+                        <tr><td><code>&gt;</code></td><td>Mayor que</td><td><code>10 &gt; 5</code></td><td>true</td></tr>
+                        <tr><td><code>&lt;</code></td><td>Menor que</td><td><code>3 &lt; 8</code></td><td>true</td></tr>
+                        <tr><td><code>&gt;=</code></td><td>Mayor o igual</td><td><code>5 &gt;= 5</code></td><td>true</td></tr>
+                        <tr><td><code>&lt;=</code></td><td>Menor o igual</td><td><code>3 &lt;= 2</code></td><td>false</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="tip-box danger">
+                <span class="tip-icon">🚨</span>
+                <p><strong>SIEMPRE usa <code>===</code></strong> (triple igual), NUNCA <code>==</code> (doble igual). El doble igual hace conversiones raras: <code>"5" == 5</code> es <code>true</code> 😱</p>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-4">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 4</span>
+                <h3>Calculadora básica</h3>
+            </div>
+            <div class="exercise-instructions">
+                <ol>
+                    <li>Crea dos variables con números: <code>a</code> y <code>b</code></li>
+                    <li>Muestra en consola: suma, resta, multiplicación, división y módulo</li>
+                    <li>Compara si <code>a</code> es mayor que <code>b</code> y muestra el resultado</li>
+                    <li>Verifica si son iguales con <code>===</code></li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 5: CONDICIONALES ========== -->
+    <section class="lesson-section" id="seccion-5">
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2>Condicionales - Tomar Decisiones</h2>
+            <p class="section-desc">Los condicionales permiten que tu programa tome diferentes caminos según una condición.</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔀 if / else if / else</h3>
+            <p class="concept-desc">Es como tomar una decisión: "SI pasa esto, haz esto. SI NO, haz esto otro."</p>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">condicionales.js</span>
+                </div>
+                <pre><code><span class="keyword">const</span> <span class="variable">nota</span> = <span class="number">85</span>;
+
+<span class="keyword">if</span> (<span class="variable">nota</span> >= <span class="number">90</span>) {
+    <span class="method">console.log</span>(<span class="string">"🏆 ¡Excelente! Nota: A"</span>);
+} <span class="keyword">else if</span> (<span class="variable">nota</span> >= <span class="number">80</span>) {
+    <span class="method">console.log</span>(<span class="string">"👍 ¡Muy bien! Nota: B"</span>);
+} <span class="keyword">else if</span> (<span class="variable">nota</span> >= <span class="number">70</span>) {
+    <span class="method">console.log</span>(<span class="string">"📝 Aprobado. Nota: C"</span>);
+} <span class="keyword">else</span> {
+    <span class="method">console.log</span>(<span class="string">"❌ Reprobado. Nota: F"</span>);
+}
+
+<span class="comment">// Operadores lógicos: && (Y), || (O), ! (NO)</span>
+<span class="keyword">const</span> <span class="variable">edad</span> = <span class="number">20</span>;
+<span class="keyword">const</span> <span class="variable">tieneID</span> = <span class="keyword">true</span>;
+
+<span class="keyword">if</span> (<span class="variable">edad</span> >= <span class="number">18</span> && <span class="variable">tieneID</span>) {
+    <span class="method">console.log</span>(<span class="string">"✅ Puede entrar"</span>);
+} <span class="keyword">else</span> {
+    <span class="method">console.log</span>(<span class="string">"❌ No puede entrar"</span>);
+}</code></pre>
+            </div>
+            <button class="btn-run" onclick="demo6()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-6">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-5">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 5</span>
+                <h3>Verificador de edad</h3>
+            </div>
+            <div class="exercise-instructions">
+                <ol>
+                    <li>Crea variable <code>edad</code> con un número</li>
+                    <li>Si es menor de 13: "Eres un niño 👶"</li>
+                    <li>Si es entre 13 y 17: "Eres un adolescente 🧑"</li>
+                    <li>Si es entre 18 y 64: "Eres un adulto 🧑‍💼"</li>
+                    <li>Si es 65 o más: "Eres un adulto mayor 👴"</li>
+                </ol>
+                <div class="bonus-challenge">
+                    <span>⭐ BONUS:</span> Usa <code>prompt()</code> para pedir la edad al usuario
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 6: CICLOS ========== -->
+    <section class="lesson-section" id="seccion-6">
+        <div class="section-header">
+            <span class="section-number">06</span>
+            <h2>Ciclos - Repetir Acciones</h2>
+            <p class="section-desc">Los ciclos repiten un bloque de código varias veces. Son esenciales para trabajar con listas.</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔄 for - El ciclo clásico</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">ciclos.js</span>
+                </div>
+                <pre><code><span class="comment">// Estructura: for (inicio; condición; incremento)</span>
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="variable">i</span> = <span class="number">1</span>; <span class="variable">i</span> <= <span class="number">5</span>; <span class="variable">i</span>++) {
+    <span class="method">console.log</span>(<span class="string">`Vuelta número ${<span class="variable">i</span>}`</span>);
+}
+<span class="comment">// Vuelta número 1, 2, 3, 4, 5</span>
+
+<span class="comment">// Recorrer un array</span>
+<span class="keyword">const</span> <span class="variable">colores</span> = [<span class="string">"🔴 Rojo"</span>, <span class="string">"🟢 Verde"</span>, <span class="string">"🔵 Azul"</span>];
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="variable">i</span> = <span class="number">0</span>; <span class="variable">i</span> < <span class="variable">colores</span>.<span class="property">length</span>; <span class="variable">i</span>++) {
+    <span class="method">console.log</span>(<span class="variable">colores</span>[<span class="variable">i</span>]);
+}
+
+<span class="comment">// for...of → forma moderna y más fácil</span>
+<span class="keyword">for</span> (<span class="keyword">const</span> <span class="variable">color</span> <span class="keyword">of</span> <span class="variable">colores</span>) {
+    <span class="method">console.log</span>(<span class="variable">color</span>);
+}</code></pre>
+            </div>
+            <button class="btn-run" onclick="demo7()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-7">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔁 while - Mientras se cumpla</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">while.js</span>
+                </div>
+                <pre><code><span class="comment">// while → repite MIENTRAS la condición sea true</span>
+<span class="keyword">let</span> <span class="variable">contador</span> = <span class="number">1</span>;
+
+<span class="keyword">while</span> (<span class="variable">contador</span> <= <span class="number">5</span>) {
+    <span class="method">console.log</span>(<span class="string">`Contando: ${<span class="variable">contador</span>}`</span>);
+    <span class="variable">contador</span>++;   <span class="comment">// ¡MUY IMPORTANTE! Si no, ciclo infinito ♾️</span>
+}</code></pre>
+            </div>
+            <div class="tip-box danger">
+                <span class="tip-icon">🚨</span>
+                <p><strong>¡CUIDADO con ciclos infinitos!</strong> Si olvidas el incremento (<code>contador++</code>), el ciclo nunca termina y el navegador se congela.</p>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-6">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 6</span>
+                <h3>Tabla de multiplicar</h3>
+            </div>
+            <div class="exercise-instructions">
+                <ol>
+                    <li>Crea una variable <code>numero</code> con el valor que quieras</li>
+                    <li>Usa un ciclo <code>for</code> para mostrar la tabla de multiplicar del 1 al 10</li>
+                    <li>El resultado debe verse: "5 x 1 = 5", "5 x 2 = 10", etc.</li>
+                </ol>
+                <div class="bonus-challenge">
+                    <span>⭐ BONUS:</span> Recorre un array de nombres y muestra "Hola, [nombre]!" para cada uno
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 7: FUNCIONES ========== -->
+    <section class="lesson-section" id="seccion-7">
+        <div class="section-header">
+            <span class="section-number">07</span>
+            <h2>Funciones - Bloques Reutilizables</h2>
+            <p class="section-desc">Las funciones son bloques de código con nombre que puedes usar muchas veces. Son el corazón de JS.</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>⚙️ Crear y usar funciones</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">funciones.js</span>
+                </div>
+                <pre><code><span class="comment">// Función sin parámetros</span>
+<span class="keyword">function</span> <span class="function">saludar</span>() {
+    <span class="method">console.log</span>(<span class="string">"¡Hola a todos! 👋"</span>);
+}
+<span class="function">saludar</span>();  <span class="comment">// Llamar la función</span>
+
+<span class="comment">// Función CON parámetros</span>
+<span class="keyword">function</span> <span class="function">saludarA</span>(<span class="variable">nombre</span>) {
+    <span class="method">console.log</span>(<span class="string">`¡Hola, ${<span class="variable">nombre</span>}! 👋`</span>);
+}
+<span class="function">saludarA</span>(<span class="string">"Ana"</span>);     <span class="comment">// "¡Hola, Ana! 👋"</span>
+<span class="function">saludarA</span>(<span class="string">"Carlos"</span>);  <span class="comment">// "¡Hola, Carlos! 👋"</span>
+
+<span class="comment">// Función que RETORNA un valor</span>
+<span class="keyword">function</span> <span class="function">sumar</span>(<span class="variable">a</span>, <span class="variable">b</span>) {
+    <span class="keyword">return</span> <span class="variable">a</span> + <span class="variable">b</span>;
+}
+<span class="keyword">const</span> <span class="variable">resultado</span> = <span class="function">sumar</span>(<span class="number">5</span>, <span class="number">3</span>);
+<span class="method">console.log</span>(<span class="variable">resultado</span>);  <span class="comment">// 8</span>
+
+<span class="comment">// Arrow function (función flecha) → forma moderna</span>
+<span class="keyword">const</span> <span class="function">multiplicar</span> = (<span class="variable">a</span>, <span class="variable">b</span>) => <span class="variable">a</span> * <span class="variable">b</span>;
+<span class="method">console.log</span>(<span class="function">multiplicar</span>(<span class="number">4</span>, <span class="number">3</span>));  <span class="comment">// 12</span></code></pre>
+            </div>
+            <button class="btn-run" onclick="demo8()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-8">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-7">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 7</span>
+                <h3>Crea tus propias funciones</h3>
+            </div>
+            <div class="exercise-instructions">
+                <ol>
+                    <li>Función <code>calcularPromedio(nota1, nota2, nota3)</code> que retorne el promedio</li>
+                    <li>Función <code>esMayorDeEdad(edad)</code> que retorne true/false</li>
+                    <li>Función <code>saludarSegunHora(hora)</code> que diga "Buenos días/tardes/noches" según la hora</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 8: DOM ========== -->
+    <section class="lesson-section" id="seccion-8">
+        <div class="section-header">
+            <span class="section-number">08</span>
+            <h2>DOM - Manipular la Página Web</h2>
+            <p class="section-desc">El DOM es cómo JavaScript interactúa con el HTML. Aquí es donde la magia sucede. ✨</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>🎯 Seleccionar elementos del HTML</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">dom.js</span>
+                </div>
+                <pre><code><span class="comment">// Seleccionar por ID (el más usado)</span>
+<span class="keyword">const</span> <span class="variable">titulo</span> = <span class="variable">document</span>.<span class="method">getElementById</span>(<span class="string">"mi-titulo"</span>);
+
+<span class="comment">// Seleccionar por clase</span>
+<span class="keyword">const</span> <span class="variable">cards</span> = <span class="variable">document</span>.<span class="method">querySelectorAll</span>(<span class="string">".card"</span>);
+
+<span class="comment">// Seleccionar con CSS selector (versátil)</span>
+<span class="keyword">const</span> <span class="variable">boton</span> = <span class="variable">document</span>.<span class="method">querySelector</span>(<span class="string">"#mi-boton"</span>);
+
+<span class="comment">// Cambiar contenido</span>
+<span class="variable">titulo</span>.<span class="property">textContent</span> = <span class="string">"¡Nuevo título!"</span>;
+<span class="variable">titulo</span>.<span class="property">innerHTML</span> = <span class="string">"&lt;em&gt;Título con HTML&lt;/em&gt;"</span>;
+
+<span class="comment">// Cambiar estilos</span>
+<span class="variable">titulo</span>.<span class="property">style</span>.<span class="property">color</span> = <span class="string">"#f7971e"</span>;
+<span class="variable">titulo</span>.<span class="property">style</span>.<span class="property">fontSize</span> = <span class="string">"32px"</span>;
+
+<span class="comment">// Escuchar eventos (clicks, teclas, etc.)</span>
+<span class="variable">boton</span>.<span class="method">addEventListener</span>(<span class="string">"click"</span>, () => {
+    <span class="method">alert</span>(<span class="string">"¡Hiciste click! 🎉"</span>);
+});</code></pre>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🎮 Demo interactiva del DOM</h3>
+            <p class="concept-desc">Prueba los botones para ver cómo JavaScript manipula el HTML en tiempo real:</p>
+            <div style="padding:24px;background:var(--glass);border-radius:var(--radius);margin-top:16px;text-align:center;">
+                <h2 id="dom-demo-titulo" style="font-size:28px;margin-bottom:16px;transition:all 0.3s ease;">¡Hola, soy un título! 👋</h2>
+                <p id="dom-demo-texto" style="color:var(--text-secondary);margin-bottom:20px;transition:all 0.3s ease;">Este texto se puede cambiar con JavaScript</p>
+                <div id="dom-demo-caja" style="width:100px;height:100px;background:var(--gradient-js);border-radius:16px;margin:0 auto 20px;transition:all 0.5s ease;"></div>
+                <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                    <button class="btn-run" onclick="cambiarTitulo()">📝 Cambiar Título</button>
+                    <button class="btn-run" onclick="cambiarColor()">🎨 Cambiar Color</button>
+                    <button class="btn-run" onclick="agrandarCaja()">📐 Agrandar Caja</button>
+                    <button class="btn-run" onclick="agregarElemento()">➕ Agregar Elemento</button>
+                    <button class="btn-reset" onclick="resetDemo()">🔄 Resetear</button>
+                </div>
+                <div id="dom-demo-lista" style="margin-top:16px;text-align:left;"></div>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-8">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 8</span>
+                <h3>Tu primera app interactiva</h3>
+            </div>
+            <div class="exercise-instructions">
+                <p>Crea un HTML con:</p>
+                <ol>
+                    <li>Un <code>&lt;input&gt;</code> donde el usuario escribe su nombre</li>
+                    <li>Un <code>&lt;button&gt;</code> que diga "Saludar"</li>
+                    <li>Un <code>&lt;p&gt;</code> vacío donde aparecerá el saludo</li>
+                    <li>Al hacer click, el párrafo debe decir "¡Hola, [nombre]! 👋"</li>
+                </ol>
+                <div class="bonus-challenge">
+                    <span>⭐ BONUS:</span> Cambia el color del saludo según la hora del día
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 9: ARRAYS MODERNOS ========== -->
+    <section class="lesson-section" id="seccion-9">
+        <div class="section-header">
+            <span class="section-number">09</span>
+            <h2>Arrays Modernos — map, filter, forEach</h2>
+            <p class="section-desc">Los métodos modernos de arrays te permiten transformar y filtrar listas de forma elegante, sin ciclos for.</p>
+        </div>
+
+        <div class="concept-card">
+            <h3>🗺️ forEach — Ejecutar algo por cada elemento</h3>
+            <p class="concept-desc"><code>forEach</code> recorre el array y ejecuta una función por cada elemento. Es como un for...of pero más expresivo.</p>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">forEach.js</span>
+                </div>
+                <pre><code><span class="keyword">const</span> <span class="variable">frutas</span> = [<span class="string">"🍎 Manzana"</span>, <span class="string">"🍌 Banana"</span>, <span class="string">"🍊 Naranja"</span>, <span class="string">"🍇 Uva"</span>];
+
+<span class="comment">// forEach → ejecuta algo por cada elemento</span>
+<span class="variable">frutas</span>.<span class="method">forEach</span>((<span class="variable">fruta</span>, <span class="variable">indice</span>) => {
+    <span class="method">console.log</span>(<span class="string">`${<span class="variable">indice</span>}: ${<span class="variable">fruta</span>}`</span>);
+});
+<span class="comment">// 0: 🍎 Manzana</span>
+<span class="comment">// 1: 🍌 Banana</span>
+<span class="comment">// 2: 🍊 Naranja</span>
+<span class="comment">// 3: 🍇 Uva</span></code></pre>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔄 map — Transformar cada elemento</h3>
+            <p class="concept-desc"><code>map</code> crea un NUEVO array transformando cada elemento. El original no cambia.</p>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">map.js</span>
+                </div>
+                <pre><code><span class="keyword">const</span> <span class="variable">numeros</span> = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>];
+
+<span class="comment">// map → transforma cada elemento y devuelve NUEVO array</span>
+<span class="keyword">const</span> <span class="variable">dobles</span> = <span class="variable">numeros</span>.<span class="method">map</span>(<span class="variable">n</span> => <span class="variable">n</span> * <span class="number">2</span>);
+<span class="method">console.log</span>(<span class="variable">dobles</span>);    <span class="comment">// [2, 4, 6, 8, 10]</span>
+<span class="method">console.log</span>(<span class="variable">numeros</span>);   <span class="comment">// [1, 2, 3, 4, 5] ← original intacto</span>
+
+<span class="comment">// Ejemplo real: lista de estudiantes</span>
+<span class="keyword">const</span> <span class="variable">estudiantes</span> = [
+    { <span class="property">nombre</span>: <span class="string">"Ana"</span>, <span class="property">nota</span>: <span class="number">92</span> },
+    { <span class="property">nombre</span>: <span class="string">"Carlos"</span>, <span class="property">nota</span>: <span class="number">68</span> },
+    { <span class="property">nombre</span>: <span class="string">"María"</span>, <span class="property">nota</span>: <span class="number">85</span> }
+];
+
+<span class="comment">// Extraer solo los nombres</span>
+<span class="keyword">const</span> <span class="variable">nombres</span> = <span class="variable">estudiantes</span>.<span class="method">map</span>(<span class="variable">e</span> => <span class="variable">e</span>.<span class="property">nombre</span>);
+<span class="method">console.log</span>(<span class="variable">nombres</span>);  <span class="comment">// ["Ana", "Carlos", "María"]</span></code></pre>
+            </div>
+            <button class="btn-run" onclick="demo9()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-9">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🔍 filter — Filtrar elementos</h3>
+            <p class="concept-desc"><code>filter</code> crea un nuevo array con solo los elementos que cumplen una condición.</p>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">filter.js</span>
+                </div>
+                <pre><code><span class="keyword">const</span> <span class="variable">numeros</span> = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span>, <span class="number">5</span>, <span class="number">6</span>, <span class="number">7</span>, <span class="number">8</span>, <span class="number">9</span>, <span class="number">10</span>];
+
+<span class="comment">// filter → filtra y devuelve NUEVO array</span>
+<span class="keyword">const</span> <span class="variable">pares</span> = <span class="variable">numeros</span>.<span class="method">filter</span>(<span class="variable">n</span> => <span class="variable">n</span> % <span class="number">2</span> === <span class="number">0</span>);
+<span class="method">console.log</span>(<span class="variable">pares</span>);    <span class="comment">// [2, 4, 6, 8, 10]</span>
+
+<span class="keyword">const</span> <span class="variable">mayoresDe5</span> = <span class="variable">numeros</span>.<span class="method">filter</span>(<span class="variable">n</span> => <span class="variable">n</span> > <span class="number">5</span>);
+<span class="method">console.log</span>(<span class="variable">mayoresDe5</span>); <span class="comment">// [6, 7, 8, 9, 10]</span>
+
+<span class="comment">// Encadenar filter + map (¡PODEROSO!)</span>
+<span class="keyword">const</span> <span class="variable">estudiantes</span> = [
+    { <span class="property">nombre</span>: <span class="string">"Ana"</span>, <span class="property">nota</span>: <span class="number">92</span> },
+    { <span class="property">nombre</span>: <span class="string">"Carlos"</span>, <span class="property">nota</span>: <span class="number">68</span> },
+    { <span class="property">nombre</span>: <span class="string">"María"</span>, <span class="property">nota</span>: <span class="number">85</span> },
+    { <span class="property">nombre</span>: <span class="string">"Pedro"</span>, <span class="property">nota</span>: <span class="number">55</span> }
+];
+
+<span class="comment">// Solo nombres de aprobados (nota >= 70)</span>
+<span class="keyword">const</span> <span class="variable">aprobados</span> = <span class="variable">estudiantes</span>
+    .<span class="method">filter</span>(<span class="variable">e</span> => <span class="variable">e</span>.<span class="property">nota</span> >= <span class="number">70</span>)
+    .<span class="method">map</span>(<span class="variable">e</span> => <span class="variable">e</span>.<span class="property">nombre</span>);
+<span class="method">console.log</span>(<span class="variable">aprobados</span>); <span class="comment">// ["Ana", "María"]</span></code></pre>
+            </div>
+            <button class="btn-run" onclick="demo10()">▶ Ejecutar Demo</button>
+            <div class="console-demo">
+                <div class="console-header"><span>🖥️ Consola</span></div>
+                <div class="console-body" id="console-output-10">
+                    <div class="console-line info"><span class="prompt">ℹ️</span><span class="output">Presiona "Ejecutar Demo"</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>📊 Comparación: for vs métodos modernos</h3>
+            <div class="comparison-grid">
+                <div class="comparison-bad">
+                    <h4>😐 Forma antigua (for)</h4>
+                    <div class="code-example compact">
+                        <pre><code><span class="keyword">const</span> <span class="variable">numeros</span> = [<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>,<span class="number">4</span>,<span class="number">5</span>];
+<span class="keyword">const</span> <span class="variable">pares</span> = [];
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="variable">i</span> = <span class="number">0</span>; <span class="variable">i</span> < <span class="variable">numeros</span>.<span class="property">length</span>; <span class="variable">i</span>++) {
+    <span class="keyword">if</span> (<span class="variable">numeros</span>[<span class="variable">i</span>] % <span class="number">2</span> === <span class="number">0</span>) {
+        <span class="variable">pares</span>.<span class="method">push</span>(<span class="variable">numeros</span>[<span class="variable">i</span>]);
+    }
+}
+<span class="comment">// 7 líneas de código</span></code></pre>
+                    </div>
+                </div>
+                <div class="comparison-good">
+                    <h4>✨ Forma moderna (filter)</h4>
+                    <div class="code-example compact">
+                        <pre><code><span class="keyword">const</span> <span class="variable">numeros</span> = [<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>,<span class="number">4</span>,<span class="number">5</span>];
+
+<span class="keyword">const</span> <span class="variable">pares</span> = <span class="variable">numeros</span>
+    .<span class="method">filter</span>(<span class="variable">n</span> => <span class="variable">n</span> % <span class="number">2</span> === <span class="number">0</span>);
+
+
+
+<span class="comment">// 2 líneas de código ✅</span></code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-9">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 9</span>
+                <h3>Análisis de calificaciones</h3>
+            </div>
+            <div class="exercise-instructions">
+                <p>Dado este array de estudiantes:</p>
+                <div class="code-example compact">
+                    <pre><code><span class="keyword">const</span> <span class="variable">clase</span> = [
+    { <span class="property">nombre</span>: <span class="string">"Ana"</span>, <span class="property">nota</span>: <span class="number">92</span>, <span class="property">carrera</span>: <span class="string">"Sistemas"</span> },
+    { <span class="property">nombre</span>: <span class="string">"Carlos"</span>, <span class="property">nota</span>: <span class="number">55</span>, <span class="property">carrera</span>: <span class="string">"Civil"</span> },
+    { <span class="property">nombre</span>: <span class="string">"María"</span>, <span class="property">nota</span>: <span class="number">88</span>, <span class="property">carrera</span>: <span class="string">"Sistemas"</span> },
+    { <span class="property">nombre</span>: <span class="string">"Pedro"</span>, <span class="property">nota</span>: <span class="number">73</span>, <span class="property">carrera</span>: <span class="string">"Civil"</span> }
+];</code></pre>
+                </div>
+                <ol>
+                    <li>Usa <code>filter</code> para obtener solo los aprobados (nota &gt;= 70)</li>
+                    <li>Usa <code>map</code> para obtener solo los nombres de todos</li>
+                    <li>Usa <code>filter + map</code> para obtener los nombres de reprobados</li>
+                    <li>Usa <code>forEach</code> para mostrar: "[nombre]: [nota]/100"</li>
+                </ol>
+                <div class="bonus-challenge">
+                    <span>⭐ BONUS:</span> Filtra todos los estudiantes de <code>"Sistemas"</code> y muestra sus nombres
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECCIÓN 10: EVENTOS Y FORMULARIOS ========== -->
+    <section class="lesson-section" id="seccion-10">
+        <div class="section-header">
+            <span class="section-number">10</span>
+            <h2>Eventos y Formularios</h2>
+            <p class="section-desc">Los eventos conectan JavaScript con las acciones del usuario. Son el nervio central de toda aplicación web.</p>
+        </div>
+
+        <div class="concept-card analogy-card">
+            <h3>⚡ ¿Qué es un evento?</h3>
+            <p class="concept-desc">Un evento es cualquier cosa que sucede en la página: click, tecla presionada, formulario enviado, mouse moviéndose, página cargada...</p>
+            <div class="analogy-grid">
+                <div class="analogy-item">
+                    <div class="analogy-icon">🖱️</div>
+                    <strong>click</strong>
+                    <p>El usuario hace click en un elemento</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">⌨️</div>
+                    <strong>keydown</strong>
+                    <p>El usuario presiona una tecla</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">📝</div>
+                    <strong>input</strong>
+                    <p>El usuario escribe en un campo</p>
+                </div>
+                <div class="analogy-item">
+                    <div class="analogy-icon">📤</div>
+                    <strong>submit</strong>
+                    <p>El usuario envía un formulario</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>🎯 addEventListener — La forma correcta</h3>
+            <div class="code-example">
+                <div class="code-header">
+                    <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                    <span class="code-title">eventos.js</span>
+                </div>
+                <pre><code><span class="comment">// Estructura base:</span>
+<span class="comment">// elemento.addEventListener("tipoDeEvento", funcionQueSeEjecuta)</span>
+
+<span class="keyword">const</span> <span class="variable">boton</span> = <span class="variable">document</span>.<span class="method">querySelector</span>(<span class="string">"#mi-boton"</span>);
+
+<span class="comment">// Click básico</span>
+<span class="variable">boton</span>.<span class="method">addEventListener</span>(<span class="string">"click"</span>, () => {
+    <span class="method">console.log</span>(<span class="string">"¡Hiciste click!"</span>);
+});
+
+<span class="comment">// Con información del evento (objeto 'e' o 'event')</span>
+<span class="variable">boton</span>.<span class="method">addEventListener</span>(<span class="string">"click"</span>, (<span class="variable">e</span>) => {
+    <span class="method">console.log</span>(<span class="string">"Click en:"</span>, <span class="variable">e</span>.<span class="property">target</span>);
+    <span class="method">console.log</span>(<span class="string">"Posición X:"</span>, <span class="variable">e</span>.<span class="property">clientX</span>);
+});
+
+<span class="comment">// Input (en tiempo real mientras escribe)</span>
+<span class="keyword">const</span> <span class="variable">input</span> = <span class="variable">document</span>.<span class="method">querySelector</span>(<span class="string">"#mi-input"</span>);
+<span class="variable">input</span>.<span class="method">addEventListener</span>(<span class="string">"input"</span>, (<span class="variable">e</span>) => {
+    <span class="method">console.log</span>(<span class="string">"Escribiendo:"</span>, <span class="variable">e</span>.<span class="property">target</span>.<span class="property">value</span>);
+});
+
+<span class="comment">// Enter en un campo de texto</span>
+<span class="variable">input</span>.<span class="method">addEventListener</span>(<span class="string">"keydown"</span>, (<span class="variable">e</span>) => {
+    <span class="keyword">if</span> (<span class="variable">e</span>.<span class="property">key</span> === <span class="string">"Enter"</span>) {
+        <span class="method">console.log</span>(<span class="string">"Enter presionado:", </span><span class="variable">input</span>.<span class="property">value</span>);
+    }
+});</code></pre>
+            </div>
+        </div>
+
+        <div class="concept-card">
+            <h3>📝 Demo: Formulario interactivo en vivo</h3>
+            <p class="concept-desc">Prueba este formulario que usa JavaScript para validar y mostrar datos sin recargar la página:</p>
+            <div class="form-demo" id="form-demo">
+                <div class="form-demo-inner">
+                    <div class="form-group">
+                        <label for="demo-nombre">👤 Tu nombre</label>
+                        <input type="text" id="demo-nombre" placeholder="Escribe tu nombre..." autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="demo-edad">🎂 Tu edad</label>
+                        <input type="number" id="demo-edad" placeholder="Ej: 20" min="1" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="demo-carrera">🎓 Tu carrera</label>
+                        <select id="demo-carrera">
+                            <option value="">-- Selecciona --</option>
+                            <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
+                            <option value="Ingeniería Civil">Ingeniería Civil</option>
+                            <option value="Medicina">Medicina</option>
+                            <option value="Derecho">Derecho</option>
+                            <option value="Administración">Administración</option>
+                        </select>
+                    </div>
+                    <button class="btn-run" onclick="procesarFormulario()">🚀 Generar Tarjeta</button>
+                    <div id="resultado-form" class="resultado-form"></div>
+                </div>
+            </div>
+            <div class="tip-box">
+                <span class="tip-icon">💡</span>
+                <p><strong>Nota:</strong> Este formulario NO recarga la página. JavaScript captura los valores, los procesa y actualiza el DOM — todo en tiempo real.</p>
+            </div>
+        </div>
+
+        <div class="exercise-card" id="ejercicio-10">
+            <div class="exercise-header">
+                <span class="exercise-badge">✏️ Ejercicio 10</span>
+                <h3>Calculadora de IMC interactiva</h3>
+            </div>
+            <div class="exercise-instructions">
+                <p>Crea una página con:</p>
+                <ol>
+                    <li>Dos inputs: peso (kg) y altura (m)</li>
+                    <li>Un botón "Calcular IMC"</li>
+                    <li>Al hacer click, calcula: <code>IMC = peso / (altura * altura)</code></li>
+                    <li>Muestra el resultado y la categoría: Bajo peso / Normal / Sobrepeso / Obesidad</li>
+                    <li>Cambia el color del resultado según la categoría</li>
+                </ol>
+                <div class="bonus-challenge">
+                    <span>⭐ BONUS:</span> Agrega validación: si los campos están vacíos, muestra un mensaje de error en rojo
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EJERCICIO FINAL: TODO-LIST APP ========== -->
+    <section class="lesson-section" id="seccion-final">
+        <div class="section-header">
+            <span class="section-number">🏆</span>
+            <h2>Proyecto Final: Todo-List App</h2>
+            <p class="section-desc">Combina TODO lo aprendido: variables, arrays, funciones, DOM y eventos en una sola aplicación real y funcional.</p>
+        </div>
+
+        <div class="todoapp-wrapper">
+            <div class="todoapp-left">
+                <div class="concept-card" style="margin-bottom:0">
+                    <h3>📱 App funcionando</h3>
+                    <p class="concept-desc" style="margin-bottom:20px">Esta app está 100% hecha con JavaScript puro. ¡Pruébala!</p>
+
+                    <div class="todo-app" id="todo-app">
+                        <div class="todo-header">
+                            <h4>📋 Mi Lista de Tareas</h4>
+                            <div class="todo-stats">
+                                <span id="todo-total">0 tareas</span>
+                                <span class="todo-sep">·</span>
+                                <span id="todo-done" class="todo-done-count">0 completadas</span>
+                            </div>
+                        </div>
+
+                        <div class="todo-input-row">
+                            <input type="text" id="todo-input" placeholder="¿Qué necesitas hacer?" autocomplete="off">
+                            <button id="todo-add-btn" onclick="agregarTarea()" class="todo-btn-add">+ Agregar</button>
+                        </div>
+
+                        <div class="todo-filters">
+                            <button class="todo-filter active" onclick="filtrarTareas('todas', this)">Todas</button>
+                            <button class="todo-filter" onclick="filtrarTareas('pendientes', this)">Pendientes</button>
+                            <button class="todo-filter" onclick="filtrarTareas('completadas', this)">Completadas</button>
+                        </div>
+
+                        <ul class="todo-list" id="todo-list">
+                            <li class="todo-empty">📭 No hay tareas aún. ¡Agrega una!</li>
+                        </ul>
+
+                        <div class="todo-footer">
+                            <button class="todo-btn-clear" onclick="limpiarCompletadas()">🗑️ Limpiar completadas</button>
+                            <div class="todo-progress">
+                                <div class="todo-progress-bar" id="todo-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="todoapp-right">
+                <div class="concept-card" style="margin-bottom:0">
+                    <h3>🔍 El código detrás</h3>
+                    <p class="concept-desc">Así es el JavaScript que hace funcionar esta app:</p>
+                    <div class="code-example" style="margin-top:12px">
+                        <div class="code-header">
+                            <span class="code-dot red"></span><span class="code-dot yellow"></span><span class="code-dot green"></span>
+                            <span class="code-title">todo-app.js</span>
+                        </div>
+                        <pre><code><span class="comment">// 1. Array para guardar tareas</span>
+<span class="keyword">let</span> <span class="variable">tareas</span> = [];
+<span class="keyword">let</span> <span class="variable">filtroActual</span> = <span class="string">"todas"</span>;
+
+<span class="comment">// 2. Función para agregar</span>
+<span class="keyword">function</span> <span class="function">agregarTarea</span>() {
+    <span class="keyword">const</span> <span class="variable">texto</span> = <span class="variable">input</span>.<span class="property">value</span>.<span class="method">trim</span>();
+    <span class="keyword">if</span> (!<span class="variable">texto</span>) <span class="keyword">return</span>;
+
+    <span class="variable">tareas</span>.<span class="method">push</span>({
+        <span class="property">id</span>: <span class="variable">Date</span>.<span class="method">now</span>(),
+        <span class="property">texto</span>: <span class="variable">texto</span>,
+        <span class="property">completada</span>: <span class="keyword">false</span>
+    });
+    <span class="variable">input</span>.<span class="property">value</span> = <span class="string">""</span>;
+    <span class="function">renderTareas</span>(); <span class="comment">// re-dibujar</span>
+}
+
+<span class="comment">// 3. Renderizar (dibujar la lista)</span>
+<span class="keyword">function</span> <span class="function">renderTareas</span>() {
+    <span class="variable">lista</span>.<span class="property">innerHTML</span> = <span class="string">""</span>;
+    <span class="keyword">const</span> <span class="variable">filtradas</span> = <span class="variable">tareas</span>.<span class="method">filter</span>(...);
+    <span class="variable">filtradas</span>.<span class="method">forEach</span>(<span class="variable">tarea</span> => {
+        <span class="keyword">const</span> <span class="variable">li</span> = <span class="variable">document</span>.<span class="method">createElement</span>(<span class="string">"li"</span>);
+        <span class="variable">li</span>.<span class="property">textContent</span> = <span class="variable">tarea</span>.<span class="property">texto</span>;
+        <span class="variable">lista</span>.<span class="method">appendChild</span>(<span class="variable">li</span>);
+    });
+}</code></pre>
+                    </div>
+                    <div class="key-points" style="margin-top:20px">
+                        <div class="key-point"><span class="key-icon">🔑</span><p><strong>Array tareas[]</strong> → guarda todos los datos</p></div>
+                        <div class="key-point"><span class="key-icon">🔑</span><p><strong>render()</strong> → cada cambio redibuja la lista completa</p></div>
+                        <div class="key-point"><span class="key-icon">🔑</span><p><strong>filter()</strong> → aplica el filtro seleccionado</p></div>
+                        <div class="key-point"><span class="key-icon">🔑</span><p><strong>Date.now()</strong> → genera IDs únicos</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="final-exercise-card" style="margin-top:40px">
+            <div class="final-exercise-header">
+                <span class="final-badge">🚀 TU RETO</span>
+                <h3>Crea tu propia versión del Todo-List</h3>
+            </div>
+            <div class="requirement-grid" style="margin-top:16px;">
+                <div class="requirement">
+                    <span class="req-icon">1️⃣</span>
+                    <div><strong>Base</strong><p>Input + botón + lista vacía en HTML</p></div>
+                </div>
+                <div class="requirement">
+                    <span class="req-icon">2️⃣</span>
+                    <div><strong>Agregar</strong><p>Click o Enter agrega la tarea a la lista</p></div>
+                </div>
+                <div class="requirement">
+                    <span class="req-icon">3️⃣</span>
+                    <div><strong>Completar</strong><p>Click en tarea la tacha (line-through)</p></div>
+                </div>
+                <div class="requirement">
+                    <span class="req-icon">4️⃣</span>
+                    <div><strong>Eliminar</strong><p>Botón ❌ en cada tarea para eliminarla</p></div>
+                </div>
+                <div class="requirement">
+                    <span class="req-icon">⭐</span>
+                    <div><strong>BONUS</strong><p>Guarda las tareas en <code>localStorage</code> para que no se pierdan al recargar</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <p>⚡ Clase de JavaScript — UPB Febrero 2026</p>
+            <p class="footer-tip">💡 La programación se aprende PROGRAMANDO. Practica todos los días, aunque sea 15 minutos.</p>
+            <p class="footer-tip" style="margin-top:8px; font-size:13px;">📚 Recursos: <strong>MDN Web Docs</strong> · <strong>javascript.info</strong> · <strong>freeCodeCamp</strong></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
